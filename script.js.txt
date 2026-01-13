@@ -1,0 +1,85 @@
+// Step navigation
+const step1 = document.getElementById("step1");
+const step2 = document.getElementById("step2");
+const step3 = document.getElementById("step3");
+const next1 = document.getElementById("next1");
+const next2 = document.getElementById("next2");
+
+const packages = document.querySelectorAll('input[name="package"]');
+const priceDisplay = document.getElementById("price");
+const finalPrice = document.getElementById("finalPrice");
+const form = document.getElementById("websiteForm");
+const paymentSummary = document.getElementById("paymentSummary");
+
+let selectedPrice = 0;
+let selectedPackage = "";
+let totalExtras = 0;
+
+// Next buttons
+next1.addEventListener("click", () => {
+  if(document.getElementById("clientName").value && document.getElementById("clientEmail").value){
+    step1.style.display = "none";
+    step2.style.display = "block";
+  } else { alert("Please fill in your name and email."); }
+});
+
+next2.addEventListener("click", () => {
+  let pkgChecked = Array.from(packages).some(p => p.checked);
+  if(pkgChecked && document.getElementById("websiteType").value){
+    step2.style.display = "none";
+    step3.style.display = "block";
+  } else { alert("Please select package and website type."); }
+});
+
+// Price calculation
+packages.forEach(pkg => {
+  pkg.addEventListener("change", updatePrice);
+});
+document.querySelectorAll('.checkbox-group input').forEach(cb => {
+  cb.addEventListener('change', updatePrice);
+});
+
+function updatePrice(){
+  selectedPrice = parseInt(document.querySelector('input[name="package"]:checked').value);
+  totalExtras = Array.from(document.querySelectorAll('.checkbox-group input:checked')).reduce((acc, cur)=> acc + parseInt(cur.value), 0);
+  priceDisplay.textContent = "$" + (selectedPrice + totalExtras);
+}
+
+// Form submission
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+  const clientName = document.getElementById("clientName").value;
+  const clientEmail = document.getElementById("clientEmail").value;
+  const websiteType = document.getElementById("websiteType").value;
+  finalPrice.textContent = "$" + (selectedPrice + totalExtras);
+
+  // Email to client
+  emailjs.send(
+    "YOUR_SERVICE_ID",
+    "YOUR_TEMPLATE_ID",
+    {
+      client_name: clientName,
+      website_type: websiteType,
+      package: selectedPackage,
+      price: selectedPrice + totalExtras,
+      reply_to: clientEmail
+    }
+  );
+
+  // Email copy to admin
+  emailjs.send(
+    "YOUR_SERVICE_ID",
+    "YOUR_TEMPLATE_TO_YOU_ID",
+    {
+      client_name: clientName,
+      client_email: clientEmail,
+      website_type: websiteType,
+      package: selectedPackage,
+      price: selectedPrice + totalExtras
+    }
+  );
+
+  step3.style.display = "none";
+  paymentSummary.style.display = "block";
+});
+

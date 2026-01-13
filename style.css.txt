@@ -1,0 +1,71 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #111;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  text-align: center;
+  padding: 20px;
+  background: #000;
+}
+
+header img.logo {
+  width: 80px;
+  margin-bottom: 10px;
+}
+
+header h1 {
+  color: #d4af37;
+  margin: 0;
+}
+
+.container {
+  max-width: 700px;
+  margin: 20px auto;
+  background: #1a1a1a;
+  padding: 30px;
+  border-radius: 12px;
+}
+
+h2 { color: #d4af37; }
+
+label { display: block; margin-top: 20px; font-weight: 600; }
+input, select, textarea { width: 100%; padding: 10px; margin-top: 8px; border-radius: 6px; border: 1px solid #333; background: #222; color: #fff; }
+textarea { height: 100px; }
+
+.package label, .checkbox-group label {
+  display: block;
+  border: 1px solid #444;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+.package span { font-size: 14px; color: #ccc; }
+
+button {
+  margin-top: 20px;
+  padding: 15px;
+  width: 100%;
+  background: #d4af37;
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { background: #c29c2d; }
+
+#price { margin-top: 10px; font-size: 24px; font-weight: bold; color: #d4af37; }
+
+#paymentSummary { background: #000; color: #d4af37; padding: 25px; border-radius: 12px; margin-top: 20px; }
+.note { font-size: 14px; color: #ccc; margin-top: 10px; }
+
+#help { margin-top: 30px; padding: 20px; background: #111; border-radius: 12px; }
+#help ul { margin-left: 20px; }
+#help a { color: #d4af37; text-decoration: underline; }
+
+.step { display: block; }

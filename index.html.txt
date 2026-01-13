@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elevate Web Co.</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  (function(){
+    emailjs.init("YOUR_PUBLIC_KEY");
+  })();
+</script>
+</head>
+<body>
+
+<header>
+  <img src="logo.png" alt="Elevate Web Co. Logo" class="logo">
+  <h1>Elevate Web Co.</h1>
+</header>
+
+<div class="container">
+
+  <form id="websiteForm">
+
+    <h2>Build Your Website</h2>
+
+    <div class="step" id="step1">
+      <label>Your Name</label>
+      <input type="text" id="clientName" required>
+
+      <label>Your Email</label>
+      <input type="email" id="clientEmail" required>
+      <button type="button" id="next1">Next →</button>
+    </div>
+
+    <div class="step" id="step2" style="display:none;">
+      <label>Website Type</label>
+      <select id="websiteType" required>
+        <option value="">Select one</option>
+        <option>Business Website</option>
+        <option>Portfolio</option>
+        <option>E-commerce</option>
+        <option>Landing Page</option>
+        <option>Blog</option>
+      </select>
+
+      <label>Package</label>
+      <div class="package">
+        <label>
+          <input type="radio" name="package" value="250" required>
+          <strong>Standard — $250</strong><br>
+          <span>Up to 5 pages, responsive, contact form</span>
+        </label>
+        <label>
+          <input type="radio" name="package" value="500">
+          <strong>Premium — $500</strong><br>
+          <span>Unlimited pages, SEO, advanced design</span>
+        </label>
+      </div>
+
+      <label>Additional Features</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" value="50"> SEO Optimization (+$50)</label>
+        <label><input type="checkbox" value="75"> Booking System (+$75)</label>
+        <label><input type="checkbox" value="100"> Ecommerce Store (+$100)</label>
+      </div>
+
+      <div>
+        <strong>Estimated Price: </strong><span id="price">$0</span>
+      </div>
+
+      <button type="button" id="next2">Next →</button>
+    </div>
+
+    <div class="step" id="step3" style="display:none;">
+      <label>Project Details</label>
+      <textarea id="projectDetails" placeholder="Tell us about your business and goals..."></textarea>
+      <button type="submit">Submit & View Payment</button>
+    </div>
+
+  </form>
+
+  <!-- PAYMENT SUMMARY -->
+  <div id="paymentSummary" style="display:none;">
+    <h2>Payment Instructions</h2>
+    <p><strong>Amount Due:</strong> <span id="finalPrice">$0</span></p>
+    <p><strong>Payment Method:</strong> Interac eTransfer</p>
+    <p><strong>Send payment to:</strong> tejan9627@gmail.com</p>
+    <p><strong>Memo:</strong> Your Name + Website Package</p>
+    <p class="note">Work begins once payment is received.</p>
+  </div>
+
+  <!-- HELP / FAQ -->
+  <section id="help">
+    <h2>Need Help?</h2>
+    <p>Check our FAQs or contact support:</p>
+    <ul>
+      <li>How do I pay? – Send via Interac eTransfer using the instructions above.</li>
+      <li>When will work start? – After payment is confirmed.</li>
+      <li>Revisions – Standard package includes 2 rounds, Premium unlimited within reason.</li>
+    </ul>
+    <p>For direct support, email <a href="mailto:tejan9627@gmail.com">tejan9627@gmail.com</a></p>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
